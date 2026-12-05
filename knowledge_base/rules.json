@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "title": "Diagnosis Masalah Jaringan Lokal (LAN/WiFi)",
+    "method": "Forward Chaining + Certainty Factor (MYCIN)",
+    "references": [
+      "Shortliffe & Buchanan (1975), A model of inexact reasoning in medicine (Certainty Factor)",
+      "RFC 2131 - Dynamic Host Configuration Protocol",
+      "RFC 3927 - Dynamic Configuration of IPv4 Link-Local Addresses (169.254.x.x)",
+      "RFC 1034 / RFC 1035 - Domain Names (DNS)",
+      "IEEE 802.11 - Wireless LAN"
+    ]
+  },
+  "categories": [
+    { "id": "scope", "title": "Siapa yang terdampak?" },
+    { "id": "lights", "title": "Kondisi router dan kabel" },
+    { "id": "message", "title": "Pesan yang muncul di perangkat" },
+    { "id": "tests", "title": "Hasil tes ping" },
+    { "id": "perf", "title": "Kecepatan dan keamanan" }
+  ],
+  "cf_levels": [
+    { "label": "Tidak / tidak tahu", "value": 0.0 },
+    { "label": "Ragu-ragu", "value": 0.4 },
+    { "label": "Cukup yakin", "value": 0.6 },
+    { "label": "Yakin", "value": 0.8 },
+    { "label": "Pasti", "value": 1.0 }
+  ],
+  "exclusive_pairs": [["G01", "G02"]],
+  "symptoms": [
+    { "id": "G01", "category": "scope", "text": "Semua perangkat tidak bisa internetan", "hint": "HP, laptop, dan TV sama-sama gagal." },
+    { "id": "G02", "category": "scope", "text": "Hanya satu perangkat yang bermasalah", "hint": "Perangkat lain di jaringan yang sama normal." },
+    { "id": "G03", "category": "lights", "text": "Lampu WAN/Internet di router merah, mati, atau berkedip terus", "hint": "Biasanya berlabel Internet, WAN, atau globe." },
+    { "id": "G04", "category": "lights", "text": "Lampu LAN atau WLAN di router mati", "hint": "Lampu port LAN atau lampu WiFi tidak menyala." },
+    { "id": "G05", "category": "lights", "text": "Nama WiFi tidak muncul di daftar jaringan", "hint": "Cek dari beberapa perangkat." },
+    { "id": "G06", "category": "lights", "text": "Kabel LAN terdeteksi putus (ikon silang merah / cable unplugged)", "hint": "Muncul di pojok taskbar Windows." },
+    { "id": "G07", "category": "lights", "text": "Router terasa panas atau sering restart sendiri", "hint": "Sentuh bodi router, perhatikan lampu yang mati-hidup sendiri." },
+    { "id": "G08", "category": "message", "text": "Tersambung ke WiFi tapi muncul 'No Internet' atau 'Tanpa internet'", "hint": "Ikon WiFi ada tanda seru." },
+    { "id": "G09", "category": "message", "text": "Alamat IP perangkat berawalan 169.254", "hint": "Cek lewat ipconfig (Windows) atau ifconfig (Linux/macOS)." },
+    { "id": "G10", "category": "message", "text": "Muncul peringatan 'IP address conflict'", "hint": "Dua perangkat memakai IP yang sama." },
+    { "id": "G11", "category": "message", "text": "Gagal tersambung: kata sandi WiFi ditolak padahal benar", "hint": "Atau muncul 'Can't connect to this network'." },
+    { "id": "G12", "category": "tests", "text": "Ping ke gateway (IP router, misal 192.168.1.1) gagal", "hint": "Buka CMD lalu ketik: ping 192.168.1.1" },
+    { "id": "G13", "category": "tests", "text": "Ping ke gateway berhasil, tapi ping ke 8.8.8.8 gagal", "hint": "Router terjangkau, jalur ke internet buntu." },
+    { "id": "G14", "category": "tests", "text": "Ping ke 8.8.8.8 berhasil, tapi ping ke google.com gagal", "hint": "Koneksi ada, nama situs tidak bisa diterjemahkan." },
+    { "id": "G15", "category": "perf", "text": "Sinyal WiFi lemah atau sering putus saat jauh dari router", "hint": "Lancar di dekat router, buruk di kamar atau lantai lain." },
+    { "id": "G16", "category": "perf", "text": "Internet melambat di jam tertentu atau saat banyak perangkat aktif", "hint": "Misal malam hari atau saat ada unduhan besar." },
+    { "id": "G17", "category": "perf", "text": "Ping tinggi atau banyak packet loss saat video call atau game", "hint": "Video patah-patah, suara putus-putus." },
+    { "id": "G18", "category": "perf", "text": "Ada perangkat asing di daftar klien router", "hint": "Lihat halaman admin router, bagian DHCP clients atau connected devices." }
+  ],
+  "diagnoses": [
+    {
+      "id": "P01",
+      "name": "Gangguan dari ISP / koneksi WAN terputus",
+      "description": "Jaringan lokal sehat, tetapi jalur dari router ke penyedia internet bermasalah.",
+      "solutions": [
+        "Restart modem/router: cabut daya 30 detik, lalu hidupkan lagi.",
+        "Periksa kabel dari ONT/modem ke port WAN router.",
+        "Cek status gangguan di aplikasi atau call center ISP, lalu laporkan jika lampu tetap merah."
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "Kabel LAN rusak atau konektor longgar",
+      "description": "Link fisik antara perangkat dan router/switch terputus atau tidak stabil.",
+      "solutions": [
+        "Cabut dan pasang ulang kabel di kedua ujung sampai terdengar klik.",
+        "Coba kabel lain atau pindah ke port LAN yang berbeda.",
+        "Periksa konektor RJ45 dan kabel dari bagian yang tertekuk atau tergigit."
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "Sinyal WiFi lemah (jarak atau penghalang)",
+      "description": "Kekuatan sinyal di lokasi perangkat tidak cukup karena jarak, dinding, atau lantai.",
+      "solutions": [
+        "Dekatkan perangkat ke router atau pindahkan router ke titik yang lebih tengah.",
+        "Tinggikan posisi router dan jauhkan dari dinding tebal, lemari logam, atau microwave.",
+        "Pasang access point tambahan atau WiFi mesh untuk area yang jauh."
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "DHCP bermasalah (IP otomatis tidak didapat)",
+      "description": "Perangkat gagal meminta alamat IP dari router sehingga memakai alamat sementara 169.254.x.x.",
+      "solutions": [
+        "Restart router agar layanan DHCP berjalan kembali.",
+        "Pastikan DHCP server aktif di pengaturan router dan pool IP belum penuh.",
+        "Di perangkat: lepas lalu minta IP baru (ipconfig /release lalu ipconfig /renew)."
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "Konflik alamat IP",
+      "description": "Dua perangkat memakai IP yang sama sehingga salah satunya terputus.",
+      "solutions": [
+        "Ubah perangkat bermasalah ke DHCP otomatis, lalu jalankan ipconfig /renew.",
+        "Jika memakai IP statis, pilih alamat di luar rentang pool DHCP router.",
+        "Buat DHCP reservation di router untuk perangkat yang butuh IP tetap."
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "DNS bermasalah",
+      "description": "Koneksi ke internet ada, tetapi nama domain gagal diterjemahkan ke alamat IP.",
+      "solutions": [
+        "Ganti DNS ke 1.1.1.1 atau 8.8.8.8 di pengaturan adapter atau router.",
+        "Bersihkan cache DNS: ipconfig /flushdns.",
+        "Restart router jika DNS bawaan ISP tetap tidak merespons."
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "Jaringan padat (bandwidth atau kanal WiFi penuh)",
+      "description": "Terlalu banyak perangkat atau tetangga memakai kanal WiFi yang sama.",
+      "solutions": [
+        "Pindahkan perangkat ke pita 5 GHz bila tersedia.",
+        "Ganti kanal WiFi ke yang paling sepi (misal 1, 6, atau 11 di 2.4 GHz).",
+        "Aktifkan QoS di router dan jadwalkan unduhan besar di luar jam sibuk."
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "Router atau access point bermasalah (hardware/overheat)",
+      "description": "Perangkat router tidak bekerja stabil karena panas berlebih, adaptor daya lemah, atau kerusakan.",
+      "solutions": [
+        "Pindahkan router ke tempat berventilasi dan jauhkan dari sumber panas.",
+        "Periksa adaptor daya; ganti dengan adaptor yang sesuai spesifikasi.",
+        "Lakukan reset pabrik atau update firmware; jika masih bermasalah, ganti perangkat."
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "Masalah autentikasi atau keamanan WiFi",
+      "description": "Perangkat ditolak saat menyambung karena kata sandi, tipe enkripsi, atau filter yang tidak cocok.",
+      "solutions": [
+        "Hapus profil WiFi di perangkat ('Forget network'), lalu sambungkan ulang.",
+        "Periksa kata sandi dan tipe keamanan (WPA2/WPA3) di pengaturan router.",
+        "Cek apakah MAC filtering aktif dan perangkat belum terdaftar."
+      ]
+    },
+    {
+      "id": "P10",
+      "name": "Akses tidak sah atau perangkat asing memakai jaringan",
+      "description": "Ada klien tak dikenal yang ikut memakai bandwidth.",
+      "solutions": [
+        "Ganti kata sandi WiFi dengan WPA2/WPA3 yang kuat.",
+        "Blokir atau keluarkan perangkat asing lewat halaman admin router.",
+        "Ganti kata sandi admin router dan matikan WPS."
+      ]
+    },
+    {
+      "id": "P11",
+      "name": "Adapter jaringan atau driver perangkat bermasalah",
+      "description": "Masalah ada di satu perangkat: kartu jaringan nonaktif, driver rusak, atau pengaturan salah.",
+      "solutions": [
+        "Pastikan mode pesawat (Airplane mode) dan saklar WiFi perangkat dalam keadaan mati.",
+        "Nonaktifkan lalu aktifkan kembali adapter, atau perbarui/instal ulang driver.",
+        "Jalankan Network Reset atau troubleshooter jaringan bawaan sistem operasi."
+      ]
+    }
+  ],
+  "rules": [
+    { "id": "R01", "if": ["G01", "G03"], "then": "P01", "cf": 0.90 },
+    { "id": "R02", "if": ["G01", "G13"], "then": "P01", "cf": 0.80 },
+    { "id": "R03", "if": ["G08", "G13"], "then": "P01", "cf": 0.70 },
+    { "id": "R04", "if": ["G06", "G02"], "then": "P02", "cf": 0.85 },
+    { "id": "R05", "if": ["G04", "G12"], "then": "P02", "cf": 0.60 },
+    { "id": "R06", "if": ["G05", "G07"], "then": "P08", "cf": 0.70 },
+    { "id": "R07", "if": ["G07", "G01"], "then": "P08", "cf": 0.60 },
+    { "id": "R08", "if": ["G01", "G04"], "then": "P08", "cf": 0.75 },
+    { "id": "R09", "if": ["G01", "G05"], "then": "P08", "cf": 0.70 },
+    { "id": "R10", "if": ["G15", "G17"], "then": "P03", "cf": 0.80 },
+    { "id": "R11", "if": ["G15"], "then": "P03", "cf": 0.60 },
+    { "id": "R12", "if": ["G09"], "then": "P04", "cf": 0.85 },
+    { "id": "R13", "if": ["G09", "G12"], "then": "P04", "cf": 0.70 },
+    { "id": "R14", "if": ["G10"], "then": "P05", "cf": 0.90 },
+    { "id": "R15", "if": ["G10", "G02"], "then": "P05", "cf": 0.60 },
+    { "id": "R16", "if": ["G14"], "then": "P06", "cf": 0.90 },
+    { "id": "R17", "if": ["G08", "G14"], "then": "P06", "cf": 0.80 },
+    { "id": "R18", "if": ["G16"], "then": "P07", "cf": 0.60 },
+    { "id": "R19", "if": ["G16", "G17"], "then": "P07", "cf": 0.80 },
+    { "id": "R20", "if": ["G18"], "then": "P10", "cf": 0.70 },
+    { "id": "R21", "if": ["G18", "G16"], "then": "P10", "cf": 0.85 },
+    { "id": "R22", "if": ["G11"], "then": "P09", "cf": 0.75 },
+    { "id": "R23", "if": ["G02", "G12"], "then": "P11", "cf": 0.70 },
+    { "id": "R24", "if": ["G02", "G05"], "then": "P11", "cf": 0.75 }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {"id": "T01", "name": "Gangguan ISP: lampu WAN merah", "facts": {"G01": 1.0, "G03": 1.0, "G13": 0.8}, "expected": "P01"},
+  {"id": "T02", "name": "Kabel LAN putus di satu PC", "facts": {"G02": 1.0, "G06": 1.0, "G12": 0.8}, "expected": "P02"},
+  {"id": "T03", "name": "IP 169.254 (DHCP gagal)", "facts": {"G09": 1.0, "G12": 0.8, "G02": 0.6}, "expected": "P04"},
+  {"id": "T04", "name": "Peringatan IP conflict", "facts": {"G10": 1.0, "G02": 0.8}, "expected": "P05"},
+  {"id": "T05", "name": "Ping IP bisa, ping domain gagal", "facts": {"G08": 1.0, "G14": 1.0}, "expected": "P06"},
+  {"id": "T06", "name": "WiFi lemah di kamar jauh", "facts": {"G15": 0.8, "G17": 0.6}, "expected": "P03"},
+  {"id": "T07", "name": "Lambat malam hari + perangkat asing", "facts": {"G16": 1.0, "G18": 0.8, "G17": 0.4}, "expected": "P10"},
+  {"id": "T08", "name": "Router panas dan WiFi hilang", "facts": {"G01": 1.0, "G05": 1.0, "G07": 0.8, "G04": 0.6}, "expected": "P08"},
+  {"id": "T09", "name": "Kata sandi WiFi ditolak", "facts": {"G11": 0.8}, "expected": "P09"},
+  {"id": "T10", "name": "Tidak ada gejala dipilih (kasus tepi)", "facts": {}, "expected": null}
+]
