@@ -8,7 +8,6 @@ Sistem pakar yang menebak penyebab masalah jaringan rumah atau kantor kecil (int
 | **Mata kuliah** | Sistem Pakar |
 | **Domain** | Troubleshooting jaringan lokal (LAN/WiFi) |
 | **Metode** | Forward Chaining + Certainty Factor (MYCIN) |
-| **Ukuran KB** | 18 gejala, 11 diagnosis, 24 aturan |
 | **Demo Online** | https://sistempakarcekjaringan.streamlit.app/ |
 
 ## 1. Teknologi dan cara menjalankan
