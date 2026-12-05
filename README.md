@@ -14,7 +14,7 @@ Sistem pakar yang menebak penyebab masalah jaringan rumah atau kantor kecil (int
 
 - Python 3.9 atau lebih baru. **Tanpa dependensi tambahan** untuk mode web lokal dan CLI (hanya library standar), jadi tidak perlu `pip install`.
 - Antarmuka web lokal memakai HTML/CSS/JS biasa tanpa framework, tanpa CDN, dan tetap jalan tanpa internet.
-- Tersedia juga antarmuka alternatif berbasis Streamlit (`streamlit_app.py`, memerlukan `requirements.txt`).
+- Tersedia juga antarmuka alternatif berbasis Streamlit (https://sistempakarcekjaringan.streamlit.app/).
 
 ```bash
 # dari folder proyek
